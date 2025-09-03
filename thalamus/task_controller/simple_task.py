@@ -130,6 +130,7 @@ def create_widget(task_config: ObservableCollection) -> QWidget:
 
   return result
 
+@animate(60)
 async def run(context: TaskContextProtocol) -> TaskResult: #pylint: disable=too-many-statements
   """
   Implementation of the state machine for the simple task
@@ -169,6 +170,7 @@ async def run(context: TaskContextProtocol) -> TaskResult: #pylint: disable=too-
 
   show_target = False
   def renderer(painter: CanvasPainterProtocol) -> None:
+    # qpatiner to draw basic shapes --> cursor/circle
     if show_target:
       painter.fillRect(config.target_rectangle, config.target_color)
 
